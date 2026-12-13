@@ -7,21 +7,22 @@
 
 unsigned int angka = 0;
 TM1637Display display(CLK, DIO);
-int merah = 4;
-int kuning = 5;
-int hijau = 6;
+int merah = 5;
+int kuning = 6;
+int hijau = 7;
 
 uint8_t allDigits[] = {0xff, 0xff, 0xff, 0xff};
 uint8_t blank[] ={0x0, 0x0, 0x0, 0x0};
 
 void setup() {
- display.setBrightness(0x0f);
  pinMode(merah, OUTPUT);
  pinMode(kuning, OUTPUT);
  pinMode(hijau, OUTPUT);
 }
 
 void loop() {
+
+
   for (angka = 30; angka>0; angka--){
   display.showNumberDec(angka);
   delay(1000);
@@ -44,6 +45,7 @@ void loop() {
   } else {
     digitalWrite(kuning, LOW);
   }
+  
   }
 
   

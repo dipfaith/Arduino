@@ -7,6 +7,7 @@
 
 unsigned int angka = 0;
 unsigned int angka_hijau = 0;
+unsigned int lampu = 0;
 TM1637Display display(CLK, DIO);
 int merah = 4;
 int kuning = 5;
@@ -23,7 +24,41 @@ void setup() {
 }
 
 void loop() { 
-  for (angka = 10; angka > 0; angka--){
+  for (lampu = 3; lampu > 0; lampu--){
+    if (lampu == 3){
+      digitalWrite(merah, HIGH);
+      digitalWrite(kuning, LOW);
+      digitalWrite(hijau, LOW);
+    
+
+    for (angka = 10; angka > 0; angka--){
+  display.showNumberDec(angka);
+  delay(1000);
+    }
+  }
+      if (lampu == 2){
+      digitalWrite(merah, LOW);
+      digitalWrite(kuning, LOW);
+      digitalWrite(hijau, HIGH);
+    
+    for (angka = 10; angka > 0; angka--){
+  display.showNumberDec(angka);
+  delay(1000);
+    }
+      }
+      if (lampu == 2){
+      digitalWrite(merah, LOW);
+      digitalWrite(hijau, LOW);
+      digitalWrite(kuning, HIGH);
+    
+    for (angka = 5; angka > 0; angka--){
+  display.showNumberDec(angka);
+  delay(1000); 
+  }
+}
+  }
+}
+  /*for (angka = 10; angka > 0; angka--){
   display.showNumberDec(angka);
   delay(1000);
   if (angka <= 10){
@@ -44,6 +79,6 @@ void loop() {
 
 }
 }
-}
-}
+}*/
+
   
